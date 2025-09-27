@@ -1,0 +1,30 @@
+{
+  "name": "reactprj",
+  "version": "1.0.0",
+  "description": "react project san practise - namstereact",
+  "devDependencies": {
+    "parcel": "^2.16.0"
+  },
+  "scripts": {
+    "start": "parcel index.html --port=3000",
+    "build": "parcel build index.html",
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sr-santhosh/react-prj-san.git"
+  },
+  "keywords": [
+    "React"
+  ],
+  "author": "Santhosh",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sr-santhosh/react-prj-san/issues"
+  },
+  "homepage": "https://github.com/sr-santhosh/react-prj-san#readme",
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  }
+}
