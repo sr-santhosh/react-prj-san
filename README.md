@@ -1,1 +1,1 @@
-# practise project react -namaste reaCT
+# practise project react -namaste react
