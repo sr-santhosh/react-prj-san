@@ -1,265 +1,36 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-
-const root = ReactDOM.createRoot(document.getElementById("root"));
-
-const Header = () => {
-  return (
-    <div className="header">
-      <div className="logo-container">
-        <img
-          className="logo"
-          src="https://icon-library.com/images/food-app-icon/food-app-icon-5.jpg"
-          alt="logo"
-        />
-        <h1 className="title">Food App</h1>
-      </div>
-
-      <div className="nav-items">
-        <ul>
-          <li>Home</li>
-          <li>About Us</li>
-          <li>Contact Us</li>
-          <li>Cart</li>
-        </ul>
-      </div>
-    </div>
-  );
-};
-
-const RestaurantCard = (props) => {
-  const { restData } = props;
-  const { name, cloudinaryImageId, avgRating, sla, costForTwo, cuisines } =
-    restData;
-
-  return (
-    <div className="resCard">
-      <h2>{name}</h2>
-      <img
-        className="res-logo"
-        src={
-          "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/" +
-          cloudinaryImageId
-        }
-      ></img>
-      <h3>{cuisines.join(", ")}</h3>
-      <h3>Rating: {avgRating}</h3>
-      <h3>Delivery in {sla.slaString}</h3>
-      <h3>{costForTwo}</h3>
-    </div>
-  );
-};
-
-const Body = () => {
-  return (
-    <div className="resContainer">
-      {rest.map((restaurant) => {
-        return (
-          <RestaurantCard key={restaurant.info.id} restData={restaurant.info} />
-        );
-      })}
-    </div>
-  );
-};
-const AppLayout = () => {
-  return (
-    <div>
-      <Header />
-      <Body />
-    </div>
-  );
-};
-
-root.render(<AppLayout />);
-
-const rest = [
+export const REST_LIST = [
   {
     "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
     info: {
-      id: "1003414",
+      id: "442420",
       name: "Pizza Hut",
       cloudinaryImageId:
-        "RX_THUMBNAIL/IMAGES/VENDOR/2025/9/1/bd7954b5-a431-4726-b2da-4670ceba472d_1003414.JPG",
-      locality: "Chhindwara",
-      areaName: "Chhindwara City",
+        "RX_THUMBNAIL/IMAGES/VENDOR/2025/9/1/7825a65c-a830-434f-aa46-d4d5ac8fee80_442420.JPG",
+      locality: "Chintal",
+      areaName: "Balanagar & Idpl",
       costForTwo: "₹350 for two",
       cuisines: ["Pizzas"],
       avgRating: 4.3,
       parentId: "721",
       avgRatingString: "4.3",
-      totalRatingsString: "185",
+      totalRatingsString: "4.3K+",
       sla: {
-        deliveryTime: 52,
-        lastMileTravel: 14.1,
+        deliveryTime: 31,
+        lastMileTravel: 5,
         serviceability: "SERVICEABLE",
-        slaString: "50-60 mins",
-        lastMileTravelString: "14.1 km",
+        slaString: "30-35 mins",
+        lastMileTravelString: "5.0 km",
         iconType: "ICON_TYPE_EMPTY",
       },
       availability: {
-        nextCloseTime: "2025-09-28 00:00:00",
-        opened: true,
-      },
-      badges: {},
-      isOpen: true,
-      type: "F",
-      badgesV2: {
-        entityBadges: {
-          imageBased: {},
-          textBased: {},
-          textExtendedBadges: {},
-        },
-      },
-      aggregatedDiscountInfoV3: {
-        header: "ITEMS",
-        subHeader: "AT ₹99",
-      },
-      orderabilityCommunication: {
-        title: {},
-        subTitle: {},
-        message: {},
-        customIcon: {},
-      },
-      differentiatedUi: {
-        displayType: "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
-        differentiatedUiMediaDetails: {
-          mediaType: "ADS_MEDIA_ENUM_IMAGE",
-          lottie: {},
-          video: {},
-        },
-      },
-      reviewsSummary: {},
-      displayType: "RESTAURANT_DISPLAY_TYPE_DEFAULT",
-      restaurantOfferPresentationInfo: {},
-      externalRatings: {
-        aggregatedRating: {
-          rating: "--",
-        },
-      },
-      ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
-    },
-    analytics: {
-      context: "seo-data-bd5e81d1-db34-4879-a143-d4bfeed8853a",
-    },
-    cta: {
-      link: "https://www.swiggy.com/city/chhindwara/pizza-hut-chhindwara-city-rest1003414",
-      text: "RESTAURANT_MENU",
-      type: "WEBLINK",
-    },
-    widgetId: "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo",
-  },
-  {
-    "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
-    info: {
-      id: "234875",
-      name: "Adil Hotel",
-      cloudinaryImageId: "gp1ityra6utvzqn6ghnv",
-      locality: "Rautha Wada",
-      areaName: "Chhindwara Locality",
-      costForTwo: "₹150 for two",
-      cuisines: ["Biryani", "Tandoor"],
-      avgRating: 4.4,
-      parentId: "27123",
-      avgRatingString: "4.4",
-      totalRatingsString: "1.4K+",
-      sla: {
-        deliveryTime: 49,
-        lastMileTravel: 12.6,
-        serviceability: "SERVICEABLE",
-        slaString: "45-50 mins",
-        lastMileTravelString: "12.6 km",
-        iconType: "ICON_TYPE_EMPTY",
-      },
-      availability: {
-        nextCloseTime: "2025-09-28 00:00:00",
-        opened: true,
-      },
-      badges: {},
-      isOpen: true,
-      aggregatedDiscountInfoV2: {},
-      type: "F",
-      badgesV2: {
-        entityBadges: {
-          imageBased: {},
-          textBased: {},
-          textExtendedBadges: {},
-        },
-      },
-      orderabilityCommunication: {
-        title: {},
-        subTitle: {},
-        message: {},
-        customIcon: {},
-      },
-      differentiatedUi: {
-        displayType: "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
-        differentiatedUiMediaDetails: {
-          mediaType: "ADS_MEDIA_ENUM_IMAGE",
-          lottie: {},
-          video: {},
-        },
-      },
-      reviewsSummary: {},
-      displayType: "RESTAURANT_DISPLAY_TYPE_DEFAULT",
-      restaurantOfferPresentationInfo: {},
-      externalRatings: {
-        aggregatedRating: {
-          rating: "--",
-        },
-      },
-      ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
-    },
-    analytics: {
-      context: "seo-data-bd5e81d1-db34-4879-a143-d4bfeed8853a",
-    },
-    cta: {
-      link: "https://www.swiggy.com/city/chhindwara/adil-hotel-rautha-wada-chhindwara-locality-rest234875",
-      text: "RESTAURANT_MENU",
-      type: "WEBLINK",
-    },
-    widgetId: "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo",
-  },
-  {
-    "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
-    info: {
-      id: "1046102",
-      name: "Tasty Talk",
-      cloudinaryImageId:
-        "RX_THUMBNAIL/IMAGES/VENDOR/2025/2/16/7cbbb087-5eb9-4464-bce2-8e8a392d19a2_1046102.jpg",
-      locality: "Chhindwara City",
-      areaName: "Chhindwara City",
-      costForTwo: "₹200 for two",
-      cuisines: [
-        "Chinese",
-        "Italian",
-        "Pizzas",
-        "Pastas",
-        "Fast Food",
-        "Burgers",
-        "Cafe",
-      ],
-      avgRating: 4.3,
-      veg: true,
-      parentId: "618935",
-      avgRatingString: "4.3",
-      totalRatingsString: "13",
-      sla: {
-        deliveryTime: 51,
-        lastMileTravel: 12.1,
-        serviceability: "SERVICEABLE",
-        slaString: "50-60 mins",
-        lastMileTravelString: "12.1 km",
-        iconType: "ICON_TYPE_EMPTY",
-      },
-      availability: {
-        nextCloseTime: "2025-09-27 23:30:00",
+        nextCloseTime: "2025-09-28 02:45:00",
         opened: true,
       },
       badges: {
         imageBadges: [
           {
-            imageId: "v1695133679/badges/Pure_Veg111.png",
-            description: "pureveg",
+            imageId: "Rxawards/_CATEGORY-Pizza.png",
+            description: "Delivery!",
           },
         ],
       },
@@ -271,8 +42,8 @@ const rest = [
             badgeObject: [
               {
                 attributes: {
-                  description: "pureveg",
-                  imageId: "v1695133679/badges/Pure_Veg111.png",
+                  description: "Delivery!",
+                  imageId: "Rxawards/_CATEGORY-Pizza.png",
                 },
               },
             ],
@@ -310,10 +81,10 @@ const rest = [
       ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
     },
     analytics: {
-      context: "seo-data-bd5e81d1-db34-4879-a143-d4bfeed8853a",
+      context: "seo-data-c800862f-0820-4c86-8b91-3035e182743d",
     },
     cta: {
-      link: "https://www.swiggy.com/city/chhindwara/tasty-talk-chhindwara-city-rest1046102",
+      link: "https://www.swiggy.com/city/hyderabad/pizza-hut-chintal-balanagar-and-idpl-rest442420",
       text: "RESTAURANT_MENU",
       type: "WEBLINK",
     },
@@ -322,117 +93,214 @@ const rest = [
   {
     "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
     info: {
-      id: "912754",
-      name: "Urban Cafe",
+      id: "24619",
+      name: "Domino's Pizza",
       cloudinaryImageId:
-        "RX_THUMBNAIL/IMAGES/VENDOR/2024/6/21/dbe91f1f-b400-4f4b-a78d-c6b99bdc61c5_912754.JPG",
-      locality: "SOUTH CIVIL LINE",
-      areaName: "Chhindwara City",
-      costForTwo: "₹300 for two",
-      cuisines: ["Snacks", "Pizzas", "Pastas", "Fast Food", "Burgers", "Cafe"],
-      avgRating: 3.9,
-      veg: true,
-      parentId: "1330",
-      avgRatingString: "3.9",
-      totalRatingsString: "18",
-      sla: {
-        deliveryTime: 54,
-        lastMileTravel: 14,
-        serviceability: "SERVICEABLE",
-        slaString: "50-60 mins",
-        lastMileTravelString: "14.0 km",
-        iconType: "ICON_TYPE_EMPTY",
-      },
-      availability: {
-        nextCloseTime: "2025-09-27 23:30:00",
-        opened: true,
-      },
-      badges: {
-        imageBadges: [
-          {
-            imageId: "v1695133679/badges/Pure_Veg111.png",
-            description: "pureveg",
-          },
-        ],
-      },
-      isOpen: true,
-      aggregatedDiscountInfoV2: {},
-      type: "F",
-      badgesV2: {
-        entityBadges: {
-          imageBased: {
-            badgeObject: [
-              {
-                attributes: {
-                  description: "pureveg",
-                  imageId: "v1695133679/badges/Pure_Veg111.png",
-                },
-              },
-            ],
-          },
-          textBased: {},
-          textExtendedBadges: {},
-        },
-      },
-      orderabilityCommunication: {
-        title: {},
-        subTitle: {},
-        message: {},
-        customIcon: {},
-      },
-      differentiatedUi: {
-        displayType: "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
-        differentiatedUiMediaDetails: {
-          mediaType: "ADS_MEDIA_ENUM_IMAGE",
-          lottie: {},
-          video: {},
-        },
-      },
-      reviewsSummary: {},
-      displayType: "RESTAURANT_DISPLAY_TYPE_DEFAULT",
-      restaurantOfferPresentationInfo: {},
-      externalRatings: {
-        aggregatedRating: {
-          rating: "--",
-        },
-      },
-      ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
-    },
-    analytics: {
-      context: "seo-data-bd5e81d1-db34-4879-a143-d4bfeed8853a",
-    },
-    cta: {
-      link: "https://www.swiggy.com/city/chhindwara/urban-cafe-south-civil-line-chhindwara-city-rest912754",
-      text: "RESTAURANT_MENU",
-      type: "WEBLINK",
-    },
-    widgetId: "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo",
-  },
-  {
-    "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
-    info: {
-      id: "1003415",
-      name: "Pastas By Pizza Hut",
-      cloudinaryImageId:
-        "RX_THUMBNAIL/IMAGES/VENDOR/2024/12/5/f249ac91-2d8f-472b-b60c-4a7ea4ed9f86_1003415.jpg",
-      locality: "Chhindwara",
-      areaName: "Chhindwara City",
+        "RX_THUMBNAIL/IMAGES/VENDOR/2025/8/8/d584cccb-8c2e-4a24-8be2-83eb2f8e62ee_24619.JPG",
+      locality: "Alluri Trade Center",
+      areaName: "Kukatpally",
       costForTwo: "₹400 for two",
-      cuisines: ["Pastas"],
-      avgRating: 3.9,
-      parentId: "306806",
-      avgRatingString: "3.9",
-      totalRatingsString: "8",
+      cuisines: ["Pizzas", "Italian", "Pastas", "Desserts"],
+      avgRating: 4.3,
+      parentId: "2456",
+      avgRatingString: "4.3",
+      totalRatingsString: "35K+",
       sla: {
-        deliveryTime: 52,
-        lastMileTravel: 14.1,
+        deliveryTime: 30,
+        lastMileTravel: 1.7,
         serviceability: "SERVICEABLE",
-        slaString: "50-60 mins",
-        lastMileTravelString: "14.1 km",
+        slaString: "25-30 mins",
+        lastMileTravelString: "1.7 km",
         iconType: "ICON_TYPE_EMPTY",
       },
       availability: {
-        nextCloseTime: "2025-09-28 00:00:00",
+        nextCloseTime: "2025-09-28 03:00:00",
+        opened: true,
+      },
+      badges: {
+        imageBadges: [
+          {
+            imageId: "Rxawards/_CATEGORY-Pizza.png",
+            description: "Delivery!",
+          },
+        ],
+      },
+      isOpen: true,
+      type: "F",
+      badgesV2: {
+        entityBadges: {
+          imageBased: {
+            badgeObject: [
+              {
+                attributes: {
+                  description: "Delivery!",
+                  imageId: "Rxawards/_CATEGORY-Pizza.png",
+                },
+              },
+            ],
+          },
+          textBased: {},
+          textExtendedBadges: {},
+        },
+      },
+      aggregatedDiscountInfoV3: {
+        header: "ITEMS",
+        subHeader: "AT ₹49",
+      },
+      orderabilityCommunication: {
+        title: {},
+        subTitle: {},
+        message: {},
+        customIcon: {},
+      },
+      differentiatedUi: {
+        displayType: "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+        differentiatedUiMediaDetails: {
+          mediaType: "ADS_MEDIA_ENUM_IMAGE",
+          lottie: {},
+          video: {},
+        },
+      },
+      reviewsSummary: {},
+      displayType: "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+      restaurantOfferPresentationInfo: {},
+      externalRatings: {
+        aggregatedRating: {
+          rating: "3.7",
+          ratingCount: "2.8K+",
+        },
+        source: "GOOGLE",
+        sourceIconImageId: "v1704440323/google_ratings/rating_google_tag",
+      },
+      ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+    },
+    analytics: {
+      context: "seo-data-c800862f-0820-4c86-8b91-3035e182743d",
+    },
+    cta: {
+      link: "https://www.swiggy.com/city/hyderabad/dominos-pizza-alluri-trade-center-kukatpally-rest24619",
+      text: "RESTAURANT_MENU",
+      type: "WEBLINK",
+    },
+    widgetId: "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo",
+  },
+  {
+    "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+    info: {
+      id: "1073698",
+      name: "Venky's idly",
+      cloudinaryImageId:
+        "RX_THUMBNAIL/IMAGES/VENDOR/2025/4/3/571c27cf-bae6-4bc6-b877-a041bc34cbef_1073698.jpg",
+      locality: "Kukatpally",
+      areaName: "Kukatpally",
+      costForTwo: "₹200 for two",
+      cuisines: ["South Indian"],
+      avgRating: 4.5,
+      veg: true,
+      parentId: "421764",
+      avgRatingString: "4.5",
+      totalRatingsString: "194",
+      sla: {
+        deliveryTime: 29,
+        lastMileTravel: 2.4,
+        serviceability: "SERVICEABLE",
+        slaString: "25-35 mins",
+        lastMileTravelString: "2.4 km",
+        iconType: "ICON_TYPE_EMPTY",
+      },
+      availability: {
+        nextCloseTime: "2025-09-28 06:00:00",
+        opened: true,
+      },
+      badges: {
+        imageBadges: [
+          {
+            imageId: "android/static-assets/icons/big_rx.png",
+            description: "bolt!",
+          },
+        ],
+      },
+      isOpen: true,
+      type: "F",
+      badgesV2: {
+        entityBadges: {
+          imageBased: {
+            badgeObject: [
+              {
+                attributes: {
+                  description: "bolt!",
+                  imageId: "android/static-assets/icons/big_rx.png",
+                },
+              },
+            ],
+          },
+          textBased: {},
+          textExtendedBadges: {},
+        },
+      },
+      aggregatedDiscountInfoV3: {
+        header: "20% OFF",
+        subHeader: "UPTO ₹50",
+      },
+      orderabilityCommunication: {
+        title: {},
+        subTitle: {},
+        message: {},
+        customIcon: {},
+      },
+      differentiatedUi: {
+        displayType: "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+        differentiatedUiMediaDetails: {
+          mediaType: "ADS_MEDIA_ENUM_IMAGE",
+          lottie: {},
+          video: {},
+        },
+      },
+      reviewsSummary: {},
+      displayType: "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+      isNewlyOnboarded: true,
+      restaurantOfferPresentationInfo: {},
+      externalRatings: {
+        aggregatedRating: {
+          rating: "--",
+        },
+      },
+      ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+    },
+    analytics: {
+      context: "seo-data-c800862f-0820-4c86-8b91-3035e182743d",
+    },
+    cta: {
+      link: "https://www.swiggy.com/city/hyderabad/venkys-idly-kukatpally-rest1073698",
+      text: "RESTAURANT_MENU",
+      type: "WEBLINK",
+    },
+    widgetId: "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo",
+  },
+  {
+    "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+    info: {
+      id: "290680",
+      name: "Chutneys hub",
+      cloudinaryImageId: "r3nsfltko8u1uj9r81gf",
+      locality: "Kphb 9th phase",
+      areaName: "Kukatpally",
+      costForTwo: "₹250 for two",
+      cuisines: ["Indian", "Biryani"],
+      avgRating: 4.2,
+      parentId: "19382",
+      avgRatingString: "4.2",
+      totalRatingsString: "16K+",
+      sla: {
+        deliveryTime: 26,
+        lastMileTravel: 5,
+        serviceability: "SERVICEABLE",
+        slaString: "25-30 mins",
+        lastMileTravelString: "5.0 km",
+        iconType: "ICON_TYPE_EMPTY",
+      },
+      availability: {
+        nextCloseTime: "2025-09-28 03:00:00",
         opened: true,
       },
       badges: {},
@@ -446,8 +314,82 @@ const rest = [
         },
       },
       aggregatedDiscountInfoV3: {
-        header: "₹200 OFF",
-        subHeader: "ABOVE ₹1299",
+        header: "10% OFF",
+        subHeader: "UPTO ₹40",
+      },
+      orderabilityCommunication: {
+        title: {},
+        subTitle: {},
+        message: {},
+        customIcon: {},
+      },
+      differentiatedUi: {
+        displayType: "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+        differentiatedUiMediaDetails: {
+          mediaType: "ADS_MEDIA_ENUM_IMAGE",
+          lottie: {},
+          video: {},
+        },
+      },
+      reviewsSummary: {},
+      displayType: "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+      restaurantOfferPresentationInfo: {},
+      externalRatings: {
+        aggregatedRating: {
+          rating: "--",
+        },
+      },
+      ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+    },
+    analytics: {
+      context: "seo-data-c800862f-0820-4c86-8b91-3035e182743d",
+    },
+    cta: {
+      link: "https://www.swiggy.com/city/hyderabad/chutneys-hub-kphb-9th-phase-kukatpally-rest290680",
+      text: "RESTAURANT_MENU",
+      type: "WEBLINK",
+    },
+    widgetId: "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo",
+  },
+  {
+    "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+    info: {
+      id: "280578",
+      name: "Chickpet Donne Biryani House Miyapur",
+      cloudinaryImageId: "a6459c8bb2f03fb60381f920619a23f5",
+      locality: "Miyapur",
+      areaName: "Indira Nagar Colony",
+      costForTwo: "₹400 for two",
+      cuisines: ["Biryani", "Andhra", "South Indian"],
+      avgRating: 4,
+      parentId: "19396",
+      avgRatingString: "4.0",
+      totalRatingsString: "14K+",
+      sla: {
+        deliveryTime: 32,
+        lastMileTravel: 6,
+        serviceability: "SERVICEABLE",
+        slaString: "30-35 mins",
+        lastMileTravelString: "6.0 km",
+        iconType: "ICON_TYPE_EMPTY",
+      },
+      availability: {
+        nextCloseTime: "2025-09-28 04:00:00",
+        opened: true,
+      },
+      badges: {},
+      isOpen: true,
+      type: "F",
+      badgesV2: {
+        entityBadges: {
+          imageBased: {},
+          textBased: {},
+          textExtendedBadges: {},
+        },
+      },
+      aggregatedDiscountInfoV3: {
+        header: "₹150 OFF",
+        subHeader: "ABOVE ₹349",
         discountTag: "FLAT DEAL",
       },
       orderabilityCommunication: {
@@ -469,16 +411,19 @@ const rest = [
       restaurantOfferPresentationInfo: {},
       externalRatings: {
         aggregatedRating: {
-          rating: "--",
+          rating: "4.4",
+          ratingCount: "2.0K+",
         },
+        source: "GOOGLE",
+        sourceIconImageId: "v1704440323/google_ratings/rating_google_tag",
       },
       ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
     },
     analytics: {
-      context: "seo-data-bd5e81d1-db34-4879-a143-d4bfeed8853a",
+      context: "seo-data-c800862f-0820-4c86-8b91-3035e182743d",
     },
     cta: {
-      link: "https://www.swiggy.com/city/chhindwara/pastas-by-pizza-hut-chhindwara-city-rest1003415",
+      link: "https://www.swiggy.com/city/hyderabad/chickpet-donne-biryani-house-miyapur-miyapur-indira-nagar-colony-rest280578",
       text: "RESTAURANT_MENU",
       type: "WEBLINK",
     },
@@ -487,211 +432,190 @@ const rest = [
   {
     "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
     info: {
-      id: "830418",
-      name: "Indian Coffee House",
-      cloudinaryImageId: "2469fa88ee9b0b5d1366ba88f2a7fa7f",
-      locality: "Chhindwara City",
-      areaName: "Khajri Chowk",
-      costForTwo: "₹300 for two",
-      cuisines: ["South Indian", "Chinese", "Fast Food", "Beverages"],
-      avgRating: 4.4,
-      veg: true,
-      parentId: "106448",
-      avgRatingString: "4.4",
-      totalRatingsString: "257",
-      sla: {
-        deliveryTime: 567,
-        lastMileTravel: 13.1,
-        serviceability: "SERVICEABLE",
-        slaString: "564-569 mins",
-        lastMileTravelString: "13.1 km",
-        iconType: "ICON_TYPE_EMPTY",
-      },
-      availability: {
-        nextOpenTimeMessage: "Opens next at 8 am, tomorrow",
-      },
-      badges: {
-        imageBadges: [
-          {
-            imageId: "Rxawards/_CATEGORY-South%20Indian.png",
-            description: "Delivery!",
-          },
-          {
-            imageId: "v1695133679/badges/Pure_Veg111.png",
-            description: "pureveg",
-          },
-        ],
-      },
-      aggregatedDiscountInfoV2: {},
-      type: "F",
-      badgesV2: {
-        entityBadges: {
-          imageBased: {
-            badgeObject: [
-              {
-                attributes: {
-                  description: "Delivery!",
-                  imageId: "Rxawards/_CATEGORY-South%20Indian.png",
-                },
-              },
-              {
-                attributes: {
-                  description: "pureveg",
-                  imageId: "v1695133679/badges/Pure_Veg111.png",
-                },
-              },
-            ],
-          },
-          textBased: {},
-          textExtendedBadges: {},
-        },
-      },
-      orderabilityCommunication: {
-        title: {},
-        subTitle: {},
-        message: {},
-        customIcon: {},
-      },
-      differentiatedUi: {
-        displayType: "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
-        differentiatedUiMediaDetails: {
-          mediaType: "ADS_MEDIA_ENUM_IMAGE",
-          lottie: {},
-          video: {},
-        },
-      },
-      reviewsSummary: {},
-      displayType: "RESTAURANT_DISPLAY_TYPE_DEFAULT",
-      restaurantOfferPresentationInfo: {},
-      externalRatings: {
-        aggregatedRating: {
-          rating: "--",
-        },
-      },
-      ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
-    },
-    analytics: {
-      context: "seo-data-bd5e81d1-db34-4879-a143-d4bfeed8853a",
-    },
-    cta: {
-      link: "https://www.swiggy.com/city/chhindwara/indian-coffee-house-city-khajri-chowk-rest830418",
-      text: "RESTAURANT_MENU",
-      type: "WEBLINK",
-    },
-    widgetId: "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo",
-  },
-  {
-    "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
-    info: {
-      id: "945448",
-      name: "Yummy Better",
+      id: "864336",
+      name: "Mehfil Mandi",
       cloudinaryImageId:
-        "RX_THUMBNAIL/IMAGES/VENDOR/2024/8/22/5c6d3a34-1ac1-44ca-94cf-7e9122459ebc_945448.jpg",
-      locality: "Chhindwara City",
-      areaName: "Chhindwara City",
-      costForTwo: "₹200 for two",
-      cuisines: ["South Indian", "Fast Food"],
-      veg: true,
-      parentId: "557138",
-      avgRatingString: "--",
+        "RX_THUMBNAIL/IMAGES/VENDOR/2024/3/31/4b7c39a2-b69a-4b1b-853f-b91de5ba9126_864336.jpg",
+      locality: "Sevalal Nagar",
+      areaName: "Nizampet",
+      costForTwo: "₹199 for two",
+      cuisines: ["Biryani"],
+      avgRating: 3,
+      parentId: "507017",
+      avgRatingString: "3.0",
+      totalRatingsString: "1.8K+",
       sla: {
-        deliveryTime: 54,
-        lastMileTravel: 14.2,
+        deliveryTime: 30,
+        lastMileTravel: 5.7,
         serviceability: "SERVICEABLE",
-        slaString: "50-60 mins",
-        lastMileTravelString: "14.2 km",
+        slaString: "25-30 mins",
+        lastMileTravelString: "5.7 km",
         iconType: "ICON_TYPE_EMPTY",
       },
       availability: {
-        nextOpenTimeMessage: "Opens next at 8 am, tomorrow",
-      },
-      badges: {
-        imageBadges: [
-          {
-            imageId: "v1695133679/badges/Pure_Veg111.png",
-            description: "pureveg",
-          },
-        ],
-      },
-      aggregatedDiscountInfoV2: {},
-      type: "F",
-      badgesV2: {
-        entityBadges: {
-          imageBased: {
-            badgeObject: [
-              {
-                attributes: {
-                  description: "pureveg",
-                  imageId: "v1695133679/badges/Pure_Veg111.png",
-                },
-              },
-            ],
-          },
-          textBased: {},
-          textExtendedBadges: {},
-        },
-      },
-      orderabilityCommunication: {
-        title: {},
-        subTitle: {},
-        message: {},
-        customIcon: {},
-      },
-      differentiatedUi: {
-        displayType: "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
-        differentiatedUiMediaDetails: {
-          mediaType: "ADS_MEDIA_ENUM_IMAGE",
-          lottie: {},
-          video: {},
-        },
-      },
-      reviewsSummary: {},
-      displayType: "RESTAURANT_DISPLAY_TYPE_DEFAULT",
-      restaurantOfferPresentationInfo: {},
-      externalRatings: {
-        aggregatedRating: {
-          rating: "--",
-        },
-      },
-      ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
-    },
-    analytics: {
-      context: "seo-data-bd5e81d1-db34-4879-a143-d4bfeed8853a",
-    },
-    cta: {
-      link: "https://www.swiggy.com/city/chhindwara/yummy-better-chhindwara-city-rest945448",
-      text: "RESTAURANT_MENU",
-      type: "WEBLINK",
-    },
-    widgetId: "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo",
-  },
-  {
-    "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
-    info: {
-      id: "151509",
-      name: "Dawat Restaurant (hotel Surya)",
-      cloudinaryImageId: "pegljnajfpylaxlni05s",
-      locality: "Sinchai Colony",
-      areaName: "Chhindwara Locality",
-      costForTwo: "₹200 for two",
-      cuisines: ["Chinese", "South Indian"],
-      avgRating: 4.8,
-      veg: true,
-      parentId: "68916",
-      avgRatingString: "4.8",
-      totalRatingsString: "29",
-      sla: {
-        deliveryTime: 47,
-        lastMileTravel: 13.8,
-        serviceability: "SERVICEABLE",
-        slaString: "45-50 mins",
-        lastMileTravelString: "13.8 km",
-        iconType: "ICON_TYPE_EMPTY",
-      },
-      availability: {
-        nextOpenTimeMessage: "Opens next at 8:15 am, tomorrow",
+        nextCloseTime: "2025-09-28 23:59:00",
+        opened: true,
       },
       badges: {},
+      isOpen: true,
+      type: "F",
+      badgesV2: {
+        entityBadges: {
+          imageBased: {},
+          textBased: {},
+          textExtendedBadges: {},
+        },
+      },
+      aggregatedDiscountInfoV3: {
+        header: "ITEMS",
+        subHeader: "AT ₹129",
+      },
+      orderabilityCommunication: {
+        title: {},
+        subTitle: {},
+        message: {},
+        customIcon: {},
+      },
+      differentiatedUi: {
+        displayType: "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+        differentiatedUiMediaDetails: {
+          mediaType: "ADS_MEDIA_ENUM_IMAGE",
+          lottie: {},
+          video: {},
+        },
+      },
+      reviewsSummary: {},
+      displayType: "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+      restaurantOfferPresentationInfo: {},
+      externalRatings: {
+        aggregatedRating: {
+          rating: "--",
+        },
+      },
+      ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+    },
+    analytics: {
+      context: "seo-data-c800862f-0820-4c86-8b91-3035e182743d",
+    },
+    cta: {
+      link: "https://www.swiggy.com/city/hyderabad/mehfil-mandi-sevalal-nagar-nizampet-rest864336",
+      text: "RESTAURANT_MENU",
+      type: "WEBLINK",
+    },
+    widgetId: "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo",
+  },
+  {
+    "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+    info: {
+      id: "553313",
+      name: "Fireblaze Bbq",
+      cloudinaryImageId: "wq3qdqp6jsp36eilybiz",
+      locality: "Kondapur",
+      areaName: "Gachibowli",
+      costForTwo: "₹300 for two",
+      cuisines: [
+        "Burgers",
+        "Pastas",
+        "American",
+        "Continental",
+        "Snacks",
+        "Fast Food",
+      ],
+      avgRating: 4.1,
+      parentId: "332684",
+      avgRatingString: "4.1",
+      totalRatingsString: "1.2K+",
+      sla: {
+        deliveryTime: 36,
+        lastMileTravel: 9.3,
+        serviceability: "SERVICEABLE",
+        slaString: "35-40 mins",
+        lastMileTravelString: "9.3 km",
+        iconType: "ICON_TYPE_EMPTY",
+      },
+      availability: {
+        nextCloseTime: "2025-10-05 00:00:00",
+        opened: true,
+      },
+      badges: {},
+      isOpen: true,
+      type: "F",
+      badgesV2: {
+        entityBadges: {
+          imageBased: {},
+          textBased: {},
+          textExtendedBadges: {},
+        },
+      },
+      aggregatedDiscountInfoV3: {
+        header: "50% OFF",
+        subHeader: "UPTO ₹100",
+      },
+      orderabilityCommunication: {
+        title: {},
+        subTitle: {},
+        message: {},
+        customIcon: {},
+      },
+      differentiatedUi: {
+        displayType: "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+        differentiatedUiMediaDetails: {
+          mediaType: "ADS_MEDIA_ENUM_IMAGE",
+          lottie: {},
+          video: {},
+        },
+      },
+      reviewsSummary: {},
+      displayType: "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+      restaurantOfferPresentationInfo: {},
+      externalRatings: {
+        aggregatedRating: {
+          rating: "4.7",
+          ratingCount: "101",
+        },
+        source: "GOOGLE",
+        sourceIconImageId: "v1704440323/google_ratings/rating_google_tag",
+      },
+      ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+    },
+    analytics: {
+      context: "seo-data-c800862f-0820-4c86-8b91-3035e182743d",
+    },
+    cta: {
+      link: "https://www.swiggy.com/city/hyderabad/fireblaze-bbq-kondapur-gachibowli-rest553313",
+      text: "RESTAURANT_MENU",
+      type: "WEBLINK",
+    },
+    widgetId: "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo",
+  },
+  {
+    "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+    info: {
+      id: "385463",
+      name: "Meenakshi Parcel And Catering",
+      cloudinaryImageId: "anpgypyy57y9vt0yfpg7",
+      locality: "Phase Vi Lig Flats",
+      areaName: "KPHB",
+      costForTwo: "₹400 for two",
+      cuisines: ["Biryani", "Chinese"],
+      avgRating: 4.3,
+      parentId: "250462",
+      avgRatingString: "4.3",
+      totalRatingsString: "3.8K+",
+      sla: {
+        deliveryTime: 27,
+        lastMileTravel: 6.1,
+        serviceability: "SERVICEABLE",
+        slaString: "25-35 mins",
+        lastMileTravelString: "6.1 km",
+        iconType: "ICON_TYPE_EMPTY",
+      },
+      availability: {
+        nextCloseTime: "2025-09-28 06:30:00",
+        opened: true,
+      },
+      badges: {},
+      isOpen: true,
       aggregatedDiscountInfoV2: {},
       type: "F",
       badgesV2: {
@@ -726,10 +650,10 @@ const rest = [
       ratingsDisplayPreference: "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
     },
     analytics: {
-      context: "seo-data-bd5e81d1-db34-4879-a143-d4bfeed8853a",
+      context: "seo-data-c800862f-0820-4c86-8b91-3035e182743d",
     },
     cta: {
-      link: "https://www.swiggy.com/city/chhindwara/dawat-restaurant-hotel-surya-sinchai-colony-chhindwara-locality-rest151509",
+      link: "https://www.swiggy.com/city/hyderabad/meenakshi-parcel-and-catering-phase-vi-lig-flats-kphb-rest385463",
       text: "RESTAURANT_MENU",
       type: "WEBLINK",
     },

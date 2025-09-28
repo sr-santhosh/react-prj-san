@@ -60,3 +60,8 @@
   display: flex;
   flex-wrap: wrap;
 }
+
+.filterBtn {
+  padding: 5px;
+  margin: 5px;
+}
